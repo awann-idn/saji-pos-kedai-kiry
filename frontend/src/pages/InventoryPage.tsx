@@ -228,7 +228,7 @@ export const InventoryPage: React.FC<InventoryPageProps> = ({ role, refreshSigna
                 key={t.id}
                 onClick={() => setTab(t.id as typeof tab)}
                 className={`min-h-[38px] px-3.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 cursor-pointer whitespace-nowrap ${
-                  tab === t.id ? 'bg-[var(--accent-warm)] text-black' : 'text-[var(--text-muted)]'
+                  tab === t.id ? 'bg-[var(--accent-warm)] text-[var(--accent-warm-fg)]' : 'text-[var(--text-muted)]'
                 }`}
               >
                 <Icon className="w-3.5 h-3.5" /> {t.label}
@@ -423,7 +423,7 @@ export const InventoryPage: React.FC<InventoryPageProps> = ({ role, refreshSigna
                   <button
                     type="button"
                     onClick={handleAddRecipeIngredient}
-                    className="min-h-[40px] px-3.5 rounded-lg bg-[var(--accent-warm)] text-black text-xs font-bold flex items-center gap-1 cursor-pointer"
+                    className="min-h-[40px] px-3.5 rounded-lg bg-[var(--accent-warm)] text-[var(--accent-warm-fg)] text-xs font-bold flex items-center gap-1 cursor-pointer"
                   >
                     <Plus className="w-3.5 h-3.5" /> Tambah Bahan
                   </button>

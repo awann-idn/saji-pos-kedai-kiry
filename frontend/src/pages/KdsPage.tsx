@@ -13,7 +13,7 @@ interface KdsPageProps {
 const NEXT_STATUS: Record<string, { next: string; label: string; color: string }> = {
   pending: { next: 'preparing', label: 'Mulai Masak / Racik', color: 'bg-[#EAB308] text-black' },
   preparing: { next: 'ready', label: 'Tandai Ready', color: 'bg-[#22C55E] text-black' },
-  ready: { next: 'served', label: 'Sudah Disajikan', color: 'bg-[var(--accent-warm)] text-black' },
+  ready: { next: 'served', label: 'Sudah Disajikan', color: 'bg-[var(--accent-warm)] text-[var(--accent-warm-fg)]' },
 };
 
 export const KdsPage: React.FC<KdsPageProps> = ({ role, refreshSignal }) => {

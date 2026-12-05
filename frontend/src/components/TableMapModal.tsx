@@ -92,7 +92,7 @@ export const TableMapModal: React.FC<TableMapModalProps> = ({
               }}
               className={`min-h-[40px] px-3 rounded-xl text-xs font-semibold border flex items-center gap-1.5 cursor-pointer ${
                 actionMode === 'move'
-                  ? 'bg-[var(--accent-warm)] text-black border-[var(--accent-warm)]'
+                  ? 'bg-[var(--accent-warm)] text-[var(--accent-warm-fg)] border-[var(--accent-warm)]'
                   : 'bg-[var(--bg-app)] text-[var(--text-main)] border-[var(--border-subtle)]'
               }`}
             >
@@ -105,7 +105,7 @@ export const TableMapModal: React.FC<TableMapModalProps> = ({
               }}
               className={`min-h-[40px] px-3 rounded-xl text-xs font-semibold border flex items-center gap-1.5 cursor-pointer ${
                 actionMode === 'merge'
-                  ? 'bg-[var(--accent-warm)] text-black border-[var(--accent-warm)]'
+                  ? 'bg-[var(--accent-warm)] text-[var(--accent-warm-fg)] border-[var(--accent-warm)]'
                   : 'bg-[var(--bg-app)] text-[var(--text-main)] border-[var(--border-subtle)]'
               }`}
             >
@@ -161,7 +161,7 @@ export const TableMapModal: React.FC<TableMapModalProps> = ({
                   <Users className="w-3.5 h-3.5" /> {t.capacity} kursi • {t.area}
                 </div>
                 {t.activeOrder && (
-                  <div className="mt-2 pt-2 border-t border-white/10 flex items-center justify-between text-xs">
+                  <div className="mt-2 pt-2 border-t border-[var(--border-subtle)] flex items-center justify-between text-xs">
                     <span className="text-[var(--text-main)] truncate">{t.activeOrder.orderNumber}</span>
                     <span className="font-semibold text-[var(--accent-warm)] tabular-nums">
                       {formatRp(t.activeOrder.totalAmount)}

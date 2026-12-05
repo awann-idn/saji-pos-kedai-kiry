@@ -145,7 +145,7 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({ order, onClose, onPa
                   key={n}
                   onClick={() => setSplitParts(n)}
                   className={`w-9 h-9 rounded-lg text-xs font-bold cursor-pointer ${
-                    splitParts === n ? 'bg-[var(--accent-warm)] text-black' : 'bg-[var(--bg-card)] text-[var(--text-main)]'
+                    splitParts === n ? 'bg-[var(--accent-warm)] text-[var(--accent-warm-fg)]' : 'bg-[var(--bg-card)] text-[var(--text-main)]'
                   }`}
                 >
                   {n}

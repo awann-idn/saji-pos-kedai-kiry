@@ -294,7 +294,7 @@ export const POSPage: React.FC<POSPageProps> = ({ settings, refreshSignal }) => 
                   setViewingOrder(null);
                 }}
                 className={`min-h-[36px] px-3.5 rounded-lg text-xs font-semibold cursor-pointer transition ${
-                  orderType === 'dine_in' ? 'bg-[var(--accent-warm)] text-black' : 'text-[var(--text-muted)]'
+                  orderType === 'dine_in' ? 'bg-[var(--accent-warm)] text-[var(--accent-warm-fg)]' : 'text-[var(--text-muted)]'
                 }`}
               >
                 Dine-in
@@ -306,7 +306,7 @@ export const POSPage: React.FC<POSPageProps> = ({ settings, refreshSignal }) => 
                   setViewingOrder(null);
                 }}
                 className={`min-h-[36px] px-3.5 rounded-lg text-xs font-semibold cursor-pointer transition ${
-                  orderType === 'take_away' ? 'bg-[var(--accent-warm)] text-black' : 'text-[var(--text-muted)]'
+                  orderType === 'take_away' ? 'bg-[var(--accent-warm)] text-[var(--accent-warm-fg)]' : 'text-[var(--text-muted)]'
                 }`}
               >
                 Take-away
@@ -454,7 +454,7 @@ export const POSPage: React.FC<POSPageProps> = ({ settings, refreshSignal }) => 
                 ? 'bg-[#22C55E]/20 text-[#22C55E]'
                 : ord.kdsStatus === 'preparing'
                   ? 'bg-[#EAB308]/20 text-[#EAB308]'
-                  : 'bg-neutral-700 text-[var(--text-main)]';
+                  : 'bg-[var(--bg-elevated)] text-[var(--text-main)]';
             return (
               <button
                 key={ord.id}

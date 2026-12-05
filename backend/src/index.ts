@@ -65,7 +65,7 @@ export async function ensureReady() {
   initialized = true;
 }
 
-app.use(async (_req, _res, next) => {
+app.use(async (_req, res, next) => {
   try {
     getDb();
     await ensureReady();

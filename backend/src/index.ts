@@ -1,4 +1,10 @@
-import 'dotenv/config';
+if (!process.env.VERCEL) {
+  try {
+    require('dotenv/config');
+  } catch {
+    // ignore in environments without dotenv
+  }
+}
 import crypto from 'node:crypto';
 import express from 'express';
 import cors from 'cors';

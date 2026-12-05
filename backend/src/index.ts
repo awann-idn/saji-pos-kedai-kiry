@@ -45,6 +45,19 @@ app.all('/api/auth/*splat', toNodeHandler(getAuth()));
 
 app.use(express.json());
 
+let initialized = false;
+export async function ensureReady() {
+  if (initialized) return;
+  await runMigrations();
+  await seedDatabase();
+  initialized = true;
+}
+
+app.use(async (_req, _res, next) => {
+  await ensureReady();
+  next();
+});
+
 app.get('/api/health', (_req, res) => {
   res.json({
     ok: true,
@@ -82,14 +95,6 @@ app.use('/api/inventory', inventoryRouter);
 app.use('/api/customers', customersRouter);
 app.use('/api/reports', reportsRouter);
 app.use('/api/system', settingsRouter);
-
-let initialized = false;
-export async function ensureReady() {
-  if (initialized) return;
-  await runMigrations();
-  await seedDatabase();
-  initialized = true;
-}
 
 if (!process.env.VERCEL) {
   ensureReady()

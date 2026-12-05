@@ -1,0 +1,18 @@
+[package]
+name = "saji-pos"
+version = "0.1.0"
+description = "Saji POS - Kedai Kiry (Tauri + React + Better Auth)"
+authors = ["Kedai Kiry Team"]
+edition = "2021"
+
+[lib]
+name = "saji_pos_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"

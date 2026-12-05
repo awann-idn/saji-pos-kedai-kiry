@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background-color: #1A1A1A;
+    color: #F5F5F5;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom scrollbar dark */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #1A1A1A;
+}
+::-webkit-scrollbar-thumb {
+  background: #333333;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #4A4A4A;
+}
+
+/* Thermal Receipt Print Styling (58mm / 80mm) */
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+  #thermal-receipt,
+  #thermal-receipt * {
+    visibility: visible !important;
+  }
+  #thermal-receipt {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 80mm;
+    background: #ffffff !important;
+    color: #000000 !important;
+    padding: 8px;
+    font-family: 'Courier New', monospace;
+    font-size: 11px;
+  }
+}

@@ -3,7 +3,7 @@ import crypto from 'node:crypto';
 import express from 'express';
 import cors from 'cors';
 import { toNodeHandler } from 'better-auth/node';
-import { dbDriver, getDb } from './db/index.js';
+import { dbDriver, initDb } from './db/index.js';
 import { runMigrations } from './db/migrate.js';
 import { seedDatabase } from './db/seed.js';
 import { getAuth } from './auth/index.js';
@@ -43,7 +43,7 @@ app.use(
 // Better Auth handler MUST be mounted before express.json()
 app.all('/api/auth/*splat', async (req, res, next) => {
   try {
-    getDb();
+    await initDb();
     const handler = toNodeHandler(getAuth());
     return await handler(req, res);
   } catch (err) {
@@ -60,6 +60,7 @@ app.use(express.json());
 let initialized = false;
 export async function ensureReady() {
   if (initialized) return;
+  await initDb();
   await runMigrations();
   await seedDatabase();
   initialized = true;
@@ -67,7 +68,6 @@ export async function ensureReady() {
 
 app.use(async (_req, res, next) => {
   try {
-    getDb();
     await ensureReady();
     next();
   } catch (err) {

@@ -67,8 +67,10 @@ let initialized = false;
 export async function ensureReady() {
   if (initialized) return;
   await initDb();
-  await runMigrations();
-  await seedDatabase();
+  if (!process.env.VERCEL) {
+    await runMigrations();
+    await seedDatabase();
+  }
   initialized = true;
 }
 

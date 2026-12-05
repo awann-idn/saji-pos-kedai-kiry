@@ -1,5 +1,29 @@
 const API_BASE = import.meta.env.VITE_API_URL || '';
 
+const memCache = new Map<string, unknown>();
+
+export function readClientCache<T>(key: string): T | null {
+  if (memCache.has(key)) return memCache.get(key) as T;
+  try {
+    const raw = localStorage.getItem(`saji_cache_${key}`);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as T;
+    memCache.set(key, parsed);
+    return parsed;
+  } catch {
+    return null;
+  }
+}
+
+export function writeClientCache<T>(key: string, value: T): void {
+  memCache.set(key, value);
+  try {
+    localStorage.setItem(`saji_cache_${key}`, JSON.stringify(value));
+  } catch {
+    // ignore storage quota
+  }
+}
+
 export async function apiFetch<T>(path: string, init?: RequestInit): Promise<T> {
   const res = await fetch(`${API_BASE}${path}`, {
     ...init,

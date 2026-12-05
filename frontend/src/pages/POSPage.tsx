@@ -19,7 +19,7 @@ import {
   X,
 } from 'lucide-react';
 import type { Category, Customer, DiningTable, MenuItem, Order, SystemSettings } from '../types';
-import { apiFetch } from '../services/api';
+import { apiFetch, readClientCache, writeClientCache } from '../services/api';
 import { formatRp } from '../utils/format';
 import { EmptyCartIllustration } from '../components/InkdexIllustrations';
 import { TableMapModal } from '../components/TableMapModal';
@@ -54,11 +54,19 @@ const CAT_ICONS: Record<string, React.FC<{ className?: string }>> = {
   package: Package,
 };
 
+interface BootstrapPayload {
+  categories: Category[];
+  items: MenuItem[];
+  tables: DiningTable[];
+  orders: Order[];
+}
+
 export const POSPage: React.FC<POSPageProps> = ({ settings, refreshSignal }) => {
-  const [categories, setCategories] = useState<Category[]>([]);
-  const [menuItems, setMenuItems] = useState<MenuItem[]>([]);
-  const [tables, setTables] = useState<DiningTable[]>([]);
-  const [activeOrders, setActiveOrders] = useState<Order[]>([]);
+  const initial = readClientCache<BootstrapPayload>('pos_bootstrap');
+  const [categories, setCategories] = useState<Category[]>(initial?.categories || []);
+  const [menuItems, setMenuItems] = useState<MenuItem[]>(initial?.items || []);
+  const [tables, setTables] = useState<DiningTable[]>(initial?.tables || []);
+  const [activeOrders, setActiveOrders] = useState<Order[]>(initial?.orders || []);
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [search, setSearch] = useState('');
 
@@ -95,18 +103,15 @@ export const POSPage: React.FC<POSPageProps> = ({ settings, refreshSignal }) => 
 
   const loadData = async () => {
     try {
-      const [mRes, tRes, oRes] = await Promise.all([
-        apiFetch<{ categories: Category[]; items: MenuItem[] }>('/api/pos/menu'),
-        apiFetch<{ tables: DiningTable[] }>('/api/pos/tables'),
-        apiFetch<{ orders: Order[] }>('/api/pos/orders/active'),
-      ]);
-      setCategories(mRes.categories);
-      setMenuItems(mRes.items);
-      setTables(tRes.tables);
-      setActiveOrders(oRes.orders);
+      const res = await apiFetch<BootstrapPayload>('/api/pos/bootstrap');
+      setCategories(res.categories);
+      setMenuItems(res.items);
+      setTables(res.tables);
+      setActiveOrders(res.orders);
+      writeClientCache('pos_bootstrap', res);
 
       if (viewingOrder) {
-        const updated = oRes.orders.find((o) => o.id === viewingOrder.id);
+        const updated = res.orders.find((o) => o.id === viewingOrder.id);
         setViewingOrder(updated || null);
       }
     } catch (err) {

@@ -5,6 +5,7 @@ import { getDb } from '../db/index.js';
 import {
   categories,
   customers,
+  ingredients,
   menuItems,
   orderItems,
   orders,
@@ -29,6 +30,69 @@ import {
 export const posRouter = Router();
 
 posRouter.use(requireAuth);
+
+// 0. Bootstrap gabungan (1 request untuk load awal POS: menu, meja, active orders, settings, lowStock)
+posRouter.get('/bootstrap', async (_req, res) => {
+  const db = getDb();
+  let menuPayload = getCache<{ categories: unknown[]; items: unknown[] }>('pos_menu');
+
+  const [cats, items, tableRows, activeOrders, cfg, allIng] = await Promise.all([
+    menuPayload ? Promise.resolve(null) : db.select().from(categories).orderBy(asc(categories.sortOrder)),
+    menuPayload ? Promise.resolve(null) : db.select().from(menuItems).orderBy(asc(menuItems.name)),
+    db.select().from(tables).orderBy(asc(tables.number)),
+    db
+      .select()
+      .from(orders)
+      .where(and(ne(orders.paymentStatus, 'paid'), ne(orders.paymentStatus, 'void')))
+      .orderBy(desc(orders.createdAt)),
+    getSystemSettings(),
+    db.select({ currentStock: ingredients.currentStock, minStock: ingredients.minStock }).from(ingredients),
+  ]);
+
+  if (!menuPayload && cats && items) {
+    const cogsMap = await calculateMenuCogsMap(items.map((m) => m.id));
+    menuPayload = {
+      categories: cats,
+      items: items.map((m) => ({ ...m, cogs: cogsMap[m.id] || 0 })),
+    };
+    setCache('pos_menu', menuPayload, 60_000);
+  }
+
+  const ids = activeOrders.map((o) => o.id);
+  const [oItems, oPays] =
+    ids.length > 0
+      ? await Promise.all([
+          db.select().from(orderItems).where(inArray(orderItems.orderId, ids)),
+          db.select().from(payments).where(inArray(payments.orderId, ids)),
+        ])
+      : [[], []];
+
+  const orderMap = Object.fromEntries(activeOrders.map((o) => [o.id, o]));
+  const lowStockCount = allIng.filter((i) => i.currentStock <= i.minStock).length;
+
+  res.json({
+    categories: menuPayload?.categories || [],
+    items: menuPayload?.items || [],
+    tables: tableRows.map((t) => ({
+      ...t,
+      activeOrder: t.activeOrderId ? orderMap[t.activeOrderId] || null : null,
+    })),
+    orders: activeOrders.map((o) => {
+      const itemsForOrder = oItems.filter((i) => i.orderId === o.id);
+      const paysForOrder = oPays.filter((p) => p.orderId === o.id);
+      const paidAmount = paysForOrder.reduce((s, p) => s + p.amount, 0);
+      return {
+        ...o,
+        items: itemsForOrder,
+        payments: paysForOrder,
+        paidAmount,
+        remainingAmount: Math.max(0, o.totalAmount - paidAmount),
+      };
+    }),
+    settings: cfg,
+    lowStockCount,
+  });
+});
 
 // 1. Katalog Menu & Kategori (cached 60s, di-invalidate saat menu/resep berubah)
 posRouter.get('/menu', async (_req, res) => {

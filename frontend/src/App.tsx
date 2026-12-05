@@ -14,7 +14,7 @@ import {
   Moon,
 } from 'lucide-react';
 import { signOut, useSession } from './services/authClient';
-import { apiFetch } from './services/api';
+import { apiFetch, readClientCache, writeClientCache } from './services/api';
 import { useRealtime } from './hooks/useRealtime';
 import { playReadyChime } from './utils/format';
 import type { Ingredient, SystemSettings, UserRole } from './types';
@@ -61,8 +61,12 @@ export function App() {
   const toggleTheme = () => setTheme((t) => (t === 'light' ? 'dark' : 'light'));
 
   const [activeNav, setActiveNav] = useState<NavKey>('pos');
-  const [settings, setSettings] = useState<SystemSettings | null>(null);
-  const [lowStockCount, setLowStockCount] = useState(0);
+  const [settings, setSettings] = useState<SystemSettings | null>(() =>
+    readClientCache<SystemSettings>('sys_settings')
+  );
+  const [lowStockCount, setLowStockCount] = useState<number>(
+    () => readClientCache<number>('low_stock_count') || 0
+  );
   const [refreshSignal, setRefreshSignal] = useState(0);
   const [readyAlert, setReadyAlert] = useState<string | null>(null);
 
@@ -78,8 +82,11 @@ export function App() {
         apiFetch<{ settings: SystemSettings }>('/api/system/settings'),
         apiFetch<{ ingredients: Ingredient[] }>('/api/inventory/ingredients'),
       ]);
+      const low = iRes.ingredients.filter((i) => i.isLowStock).length;
       setSettings(sRes.settings);
-      setLowStockCount(iRes.ingredients.filter((i) => i.isLowStock).length);
+      setLowStockCount(low);
+      writeClientCache('sys_settings', sRes.settings);
+      writeClientCache('low_stock_count', low);
     } catch {
       // ignore
     }

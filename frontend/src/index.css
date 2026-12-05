@@ -1,10 +1,35 @@
 @import "tailwindcss";
 
+:root {
+  --bg-app: #EBE2CC;
+  --bg-sidebar: #DED6C1;
+  --bg-card: #F4EFE2;
+  --bg-elevated: #CFC6B1;
+  --border-subtle: #B7B09E;
+  --text-main: #23201B;
+  --text-muted: #635D50;
+  --accent-warm: #8B5E34;
+  --accent-cta: #D95D39;
+}
+
+.dark {
+  --bg-app: #1A1A1A;
+  --bg-sidebar: #171717;
+  --bg-card: #242424;
+  --bg-elevated: #2D2D2D;
+  --border-subtle: #333333;
+  --text-main: #F5F5F5;
+  --text-muted: #A3A3A3;
+  --accent-warm: #D4A373;
+  --accent-cta: #FF6B35;
+}
+
 @layer base {
   body {
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-    background-color: #1A1A1A;
-    color: #F5F5F5;
+    background-color: var(--bg-app);
+    color: var(--text-main);
+    transition: background-color 0.2s ease, color 0.2s ease;
   }
 }
 
@@ -12,20 +37,20 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Custom scrollbar dark */
+/* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #1A1A1A;
+  background: var(--bg-app);
 }
 ::-webkit-scrollbar-thumb {
-  background: #333333;
+  background: var(--border-subtle);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #4A4A4A;
+  background: var(--text-muted);
 }
 
 /* Thermal Receipt Print Styling (58mm / 80mm) */

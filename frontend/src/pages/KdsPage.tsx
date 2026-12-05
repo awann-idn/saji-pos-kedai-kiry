@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Clock, Flame, UtensilsCrossed } from 'lucide-react';
+import { Clock, ChefHat, UtensilsCrossed } from 'lucide-react';
 import type { MenuItem, Order, UserRole } from '../types';
 import { apiFetch } from '../services/api';
 import { formatTime } from '../utils/format';
@@ -13,7 +13,7 @@ interface KdsPageProps {
 const NEXT_STATUS: Record<string, { next: string; label: string; color: string }> = {
   pending: { next: 'preparing', label: 'Mulai Masak / Racik', color: 'bg-[#EAB308] text-black' },
   preparing: { next: 'ready', label: 'Tandai Ready', color: 'bg-[#22C55E] text-black' },
-  ready: { next: 'served', label: 'Sudah Disajikan', color: 'bg-[#D4A373] text-black' },
+  ready: { next: 'served', label: 'Sudah Disajikan', color: 'bg-[var(--accent-warm)] text-black' },
 };
 
 export const KdsPage: React.FC<KdsPageProps> = ({ role, refreshSignal }) => {
@@ -70,11 +70,11 @@ export const KdsPage: React.FC<KdsPageProps> = ({ role, refreshSignal }) => {
     <div className="flex-1 flex flex-col h-full overflow-hidden p-4 md:p-6 gap-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-xl font-bold text-white flex items-center gap-2">
-            <Flame className="w-5 h-5 text-[#FF6B35]" />
-            Kitchen Display System (KDS)
+          <h2 className="text-xl font-bold text-[var(--text-main)] flex items-center gap-2">
+            <ChefHat className="w-5 h-5 text-[var(--accent-cta)]" />
+            Layar Dapur (KDS)
           </h2>
-          <p className="text-xs text-neutral-400">
+          <p className="text-xs text-[var(--text-muted)]">
             Target SLA: Kuning &gt; {sla.warnMinutes} mnt • Merah &gt; {sla.criticalMinutes} mnt • Antrean aktif: {orders.length}
           </p>
         </div>
@@ -82,17 +82,17 @@ export const KdsPage: React.FC<KdsPageProps> = ({ role, refreshSignal }) => {
         {canToggleMenu && (
           <button
             onClick={() => setShowSoldOutPanel((v) => !v)}
-            className="min-h-[44px] px-4 rounded-xl bg-[#242424] border border-[#333333] hover:border-[#D4A373] text-xs font-semibold text-white flex items-center gap-2 cursor-pointer"
+            className="min-h-[44px] px-4 rounded-xl bg-[var(--bg-card)] border border-[var(--border-subtle)] hover:border-[var(--accent-warm)] text-xs font-semibold text-[var(--text-main)] flex items-center gap-2 cursor-pointer"
           >
-            <UtensilsCrossed className="w-4 h-4 text-[#D4A373]" />
+            <UtensilsCrossed className="w-4 h-4 text-[var(--accent-warm)]" />
             {showSoldOutPanel ? 'Tutup Ketersediaan Menu' : 'Atur Sold Out Menu'}
           </button>
         )}
       </div>
 
       {showSoldOutPanel && (
-        <div className="bg-[#242424] border border-[#333333] rounded-xl p-4 max-h-56 overflow-y-auto">
-          <h4 className="text-xs font-semibold text-[#D4A373] mb-3">
+        <div className="bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-xl p-4 max-h-56 overflow-y-auto">
+          <h4 className="text-xs font-semibold text-[var(--accent-warm)] mb-3">
             Klik menu untuk mengubah status Available / Sold Out (real-time ke Kasir)
           </h4>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
@@ -102,7 +102,7 @@ export const KdsPage: React.FC<KdsPageProps> = ({ role, refreshSignal }) => {
                 onClick={() => toggleMenuAvailability(m)}
                 className={`min-h-[44px] px-3 py-2 rounded-xl border text-left text-xs flex items-center justify-between cursor-pointer ${
                   m.isAvailable
-                    ? 'bg-[#1A1A1A] border-[#333333] text-white'
+                    ? 'bg-[var(--bg-app)] border-[var(--border-subtle)] text-white'
                     : 'bg-[#EF4444]/15 border-[#EF4444]/50 text-[#EF4444]'
                 }`}
               >
@@ -117,7 +117,7 @@ export const KdsPage: React.FC<KdsPageProps> = ({ role, refreshSignal }) => {
       {/* Grid Kartu Tiket Pesanan */}
       <div className="flex-1 overflow-y-auto">
         {orders.length === 0 ? (
-          <div className="h-full flex flex-col items-center justify-center text-neutral-500 gap-2">
+          <div className="h-full flex flex-col items-center justify-center text-[var(--text-muted)] gap-2">
             <KitchenReadyIllustration />
             <p className="text-sm">Semua pesanan dapur sudah selesai!</p>
           </div>
@@ -135,14 +135,14 @@ export const KdsPage: React.FC<KdsPageProps> = ({ role, refreshSignal }) => {
                     ? 'bg-[#EAB308] text-black'
                     : ord.kdsStatus === 'ready'
                       ? 'bg-[#22C55E] text-black'
-                      : 'bg-[#2D2D2D] text-white';
+                      : 'bg-[var(--bg-elevated)] text-white';
 
               const action = NEXT_STATUS[ord.kdsStatus];
 
               return (
                 <div
                   key={ord.id}
-                  className="bg-[#242424] border border-[#333333] rounded-2xl overflow-hidden flex flex-col justify-between shadow-lg"
+                  className="bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-2xl overflow-hidden flex flex-col justify-between shadow-lg"
                 >
                   <div>
                     {/* Header SLA */}
@@ -166,20 +166,20 @@ export const KdsPage: React.FC<KdsPageProps> = ({ role, refreshSignal }) => {
                       {(ord.items || []).map((item) => (
                         <div
                           key={item.id}
-                          className="p-2.5 rounded-xl bg-[#1A1A1A] border border-[#333333]"
+                          className="p-2.5 rounded-xl bg-[var(--bg-app)] border border-[var(--border-subtle)]"
                         >
                           <div className="flex items-center justify-between">
-                            <span className="text-sm font-bold text-white">
+                            <span className="text-sm font-bold text-[var(--text-main)]">
                               {item.quantity}x {item.menuName}
                             </span>
                             {item.variant && (
-                              <span className="text-[11px] px-2 py-0.5 rounded bg-[#D4A373]/15 text-[#D4A373]">
+                              <span className="text-[11px] px-2 py-0.5 rounded bg-[var(--accent-warm)]/15 text-[var(--accent-warm)]">
                                 {item.variant}
                               </span>
                             )}
                           </div>
                           {item.notes && (
-                            <p className="text-xs text-[#FF6B35] font-medium mt-1">
+                            <p className="text-xs text-[var(--accent-cta)] font-medium mt-1">
                               Catatan: {item.notes}
                             </p>
                           )}
@@ -189,7 +189,7 @@ export const KdsPage: React.FC<KdsPageProps> = ({ role, refreshSignal }) => {
                   </div>
 
                   {action && (
-                    <div className="p-3 border-t border-[#333333]">
+                    <div className="p-3 border-t border-[var(--border-subtle)]">
                       <button
                         onClick={() => advanceStatus(ord.id, action.next)}
                         className={`w-full min-h-[46px] rounded-xl font-bold text-sm cursor-pointer transition hover:opacity-90 ${action.color}`}

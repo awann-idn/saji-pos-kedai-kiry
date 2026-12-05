@@ -204,11 +204,11 @@ export const InventoryPage: React.FC<InventoryPageProps> = ({ role, refreshSigna
     <div className="flex-1 flex flex-col h-full overflow-hidden p-4 md:p-6 gap-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-lg md:text-xl font-bold text-white flex items-center gap-2">
-            <Boxes className="w-5 h-5 text-[#D4A373]" />
+          <h2 className="text-lg md:text-xl font-bold text-[var(--text-main)] flex items-center gap-2">
+            <Boxes className="w-5 h-5 text-[var(--accent-warm)]" />
             Inventori, Resep (BOM) & Stock Opname
           </h2>
-          <p className="text-xs text-neutral-400">
+          <p className="text-xs text-[var(--text-muted)]">
             {ingredients.length} bahan baku •{' '}
             <span className={lowCount > 0 ? 'text-[#EAB308] font-semibold' : 'text-[#22C55E]'}>
               {lowCount} bahan di bawah minimum (Low-Stock Alert)
@@ -216,7 +216,7 @@ export const InventoryPage: React.FC<InventoryPageProps> = ({ role, refreshSigna
           </p>
         </div>
 
-        <div className="flex bg-[#242424] border border-[#333333] rounded-xl p-1 overflow-x-auto">
+        <div className="flex bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-xl p-1 overflow-x-auto">
           {[
             { id: 'stock', label: 'Stok Bahan', icon: Boxes },
             { id: 'ledger', label: 'Stock Ledger', icon: History },
@@ -228,7 +228,7 @@ export const InventoryPage: React.FC<InventoryPageProps> = ({ role, refreshSigna
                 key={t.id}
                 onClick={() => setTab(t.id as typeof tab)}
                 className={`min-h-[38px] px-3.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 cursor-pointer whitespace-nowrap ${
-                  tab === t.id ? 'bg-[#D4A373] text-black' : 'text-neutral-400'
+                  tab === t.id ? 'bg-[var(--accent-warm)] text-black' : 'text-[var(--text-muted)]'
                 }`}
               >
                 <Icon className="w-3.5 h-3.5" /> {t.label}
@@ -245,9 +245,9 @@ export const InventoryPage: React.FC<InventoryPageProps> = ({ role, refreshSigna
       )}
 
       {tab === 'stock' && (
-        <div className="flex-1 overflow-auto bg-[#242424] border border-[#333333] rounded-2xl">
+        <div className="flex-1 overflow-auto bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-2xl">
           <table className="w-full text-left text-xs min-w-[640px]">
-            <thead className="bg-[#1F1F1F] text-neutral-400 border-b border-[#333333] sticky top-0">
+            <thead className="bg-[var(--bg-sidebar)] text-[var(--text-muted)] border-b border-[var(--border-subtle)] sticky top-0">
               <tr>
                 <th className="p-3.5">Nama Bahan</th>
                 <th className="p-3.5">Stok Saat Ini</th>
@@ -260,14 +260,14 @@ export const InventoryPage: React.FC<InventoryPageProps> = ({ role, refreshSigna
             <tbody className="divide-y divide-[#333333]">
               {ingredients.map((ing) => (
                 <tr key={ing.id} className="hover:bg-white/[0.02]">
-                  <td className="p-3.5 font-semibold text-white">{ing.name}</td>
-                  <td className="p-3.5 tabular-nums font-bold text-white">
+                  <td className="p-3.5 font-semibold text-[var(--text-main)]">{ing.name}</td>
+                  <td className="p-3.5 tabular-nums font-bold text-[var(--text-main)]">
                     {ing.currentStock} {ing.unit}
                   </td>
-                  <td className="p-3.5 tabular-nums text-neutral-400">
+                  <td className="p-3.5 tabular-nums text-[var(--text-muted)]">
                     {ing.minStock} {ing.unit}
                   </td>
-                  <td className="p-3.5 tabular-nums text-neutral-300">{formatRp(ing.costPerUnit)}</td>
+                  <td className="p-3.5 tabular-nums text-[var(--text-main)]">{formatRp(ing.costPerUnit)}</td>
                   <td className="p-3.5">
                     {ing.isLowStock ? (
                       <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#EAB308]/20 text-[#EAB308] font-semibold">
@@ -287,9 +287,9 @@ export const InventoryPage: React.FC<InventoryPageProps> = ({ role, refreshSigna
                           setCostInput(String(ing.costPerUnit));
                           setMinStockInput(String(ing.minStock));
                         }}
-                        className="px-2.5 py-1.5 rounded-lg bg-[#1A1A1A] border border-[#333333] hover:border-[#D4A373] text-neutral-200 font-semibold cursor-pointer inline-flex items-center gap-1"
+                        className="px-2.5 py-1.5 rounded-lg bg-[var(--bg-app)] border border-[var(--border-subtle)] hover:border-[var(--accent-warm)] text-[var(--text-main)] font-semibold cursor-pointer inline-flex items-center gap-1"
                       >
-                        <Pencil className="w-3 h-3 text-[#D4A373]" /> Harga
+                        <Pencil className="w-3 h-3 text-[var(--accent-warm)]" /> Harga
                       </button>
                     )}
                     <button
@@ -298,7 +298,7 @@ export const InventoryPage: React.FC<InventoryPageProps> = ({ role, refreshSigna
                         setQtyInput('');
                         setReasonInput('Pembelian supplier');
                       }}
-                      className="px-2.5 py-1.5 rounded-lg bg-[#D4A373]/20 text-[#D4A373] font-semibold cursor-pointer inline-flex items-center gap-1"
+                      className="px-2.5 py-1.5 rounded-lg bg-[var(--accent-warm)]/20 text-[var(--accent-warm)] font-semibold cursor-pointer inline-flex items-center gap-1"
                     >
                       <PlusCircle className="w-3.5 h-3.5" /> Restock
                     </button>
@@ -308,7 +308,7 @@ export const InventoryPage: React.FC<InventoryPageProps> = ({ role, refreshSigna
                         setQtyInput(String(ing.currentStock));
                         setReasonInput('');
                       }}
-                      className="px-2.5 py-1.5 rounded-lg bg-[#1A1A1A] border border-[#333333] text-neutral-200 font-semibold cursor-pointer inline-flex items-center gap-1"
+                      className="px-2.5 py-1.5 rounded-lg bg-[var(--bg-app)] border border-[var(--border-subtle)] text-[var(--text-main)] font-semibold cursor-pointer inline-flex items-center gap-1"
                     >
                       <ClipboardCheck className="w-3.5 h-3.5" /> Opname
                     </button>
@@ -321,9 +321,9 @@ export const InventoryPage: React.FC<InventoryPageProps> = ({ role, refreshSigna
       )}
 
       {tab === 'ledger' && (
-        <div className="flex-1 overflow-auto bg-[#242424] border border-[#333333] rounded-2xl">
+        <div className="flex-1 overflow-auto bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-2xl">
           <table className="w-full text-left text-xs min-w-[600px]">
-            <thead className="bg-[#1F1F1F] text-neutral-400 border-b border-[#333333] sticky top-0">
+            <thead className="bg-[var(--bg-sidebar)] text-[var(--text-muted)] border-b border-[var(--border-subtle)] sticky top-0">
               <tr>
                 <th className="p-3.5">Waktu</th>
                 <th className="p-3.5">Bahan</th>
@@ -336,9 +336,9 @@ export const InventoryPage: React.FC<InventoryPageProps> = ({ role, refreshSigna
             <tbody className="divide-y divide-[#333333]">
               {ledger.map((l) => (
                 <tr key={l.id}>
-                  <td className="p-3.5 text-neutral-400">{formatDateTime(l.createdAt)}</td>
-                  <td className="p-3.5 font-semibold text-white">{l.ingredientName}</td>
-                  <td className="p-3.5 uppercase text-[10px] font-bold text-[#D4A373]">{l.type}</td>
+                  <td className="p-3.5 text-[var(--text-muted)]">{formatDateTime(l.createdAt)}</td>
+                  <td className="p-3.5 font-semibold text-[var(--text-main)]">{l.ingredientName}</td>
+                  <td className="p-3.5 uppercase text-[10px] font-bold text-[var(--accent-warm)]">{l.type}</td>
                   <td
                     className={`p-3.5 font-bold tabular-nums ${
                       l.quantityChange >= 0 ? 'text-[#22C55E]' : 'text-[#EF4444]'
@@ -347,10 +347,10 @@ export const InventoryPage: React.FC<InventoryPageProps> = ({ role, refreshSigna
                     {l.quantityChange >= 0 ? '+' : ''}
                     {l.quantityChange} {l.unit}
                   </td>
-                  <td className="p-3.5 tabular-nums text-neutral-300">
+                  <td className="p-3.5 tabular-nums text-[var(--text-main)]">
                     {l.stockBefore} → {l.stockAfter} {l.unit}
                   </td>
-                  <td className="p-3.5 text-neutral-400">{l.reason}</td>
+                  <td className="p-3.5 text-[var(--text-muted)]">{l.reason}</td>
                 </tr>
               ))}
             </tbody>
@@ -360,39 +360,39 @@ export const InventoryPage: React.FC<InventoryPageProps> = ({ role, refreshSigna
 
       {tab === 'bom' && (
         <div className="flex-1 grid md:grid-cols-3 gap-4 overflow-hidden">
-          <div className="bg-[#242424] border border-[#333333] rounded-2xl p-3 overflow-y-auto space-y-1.5 max-h-60 md:max-h-full">
-            <div className="text-xs font-semibold text-neutral-400 px-2 pb-2">Pilih Menu</div>
+          <div className="bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-2xl p-3 overflow-y-auto space-y-1.5 max-h-60 md:max-h-full">
+            <div className="text-xs font-semibold text-[var(--text-muted)] px-2 pb-2">Pilih Menu</div>
             {menus.map((m) => (
               <button
                 key={m.id}
                 onClick={() => setSelectedMenuId(m.id)}
                 className={`w-full p-3 rounded-xl text-left text-xs flex justify-between cursor-pointer ${
                   selectedMenuId === m.id
-                    ? 'bg-[#D4A373]/20 border border-[#D4A373] text-white font-semibold'
-                    : 'bg-[#1A1A1A] text-neutral-300'
+                    ? 'bg-[var(--accent-warm)]/20 border border-[var(--accent-warm)] text-white font-semibold'
+                    : 'bg-[var(--bg-app)] text-[var(--text-main)]'
                 }`}
               >
                 <span className="truncate pr-2">{m.name}</span>
-                <span className="text-[#D4A373] tabular-nums shrink-0">HPP {formatRp(m.cogs)}</span>
+                <span className="text-[var(--accent-warm)] tabular-nums shrink-0">HPP {formatRp(m.cogs)}</span>
               </button>
             ))}
           </div>
 
-          <div className="md:col-span-2 bg-[#242424] border border-[#333333] rounded-2xl p-5 overflow-y-auto flex flex-col justify-between gap-4">
+          <div className="md:col-span-2 bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-2xl p-5 overflow-y-auto flex flex-col justify-between gap-4">
             <div className="space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <h3 className="text-base font-bold text-white">
+                  <h3 className="text-base font-bold text-[var(--text-main)]">
                     Editor Resep (BOM): {activeMenu?.name}
                   </h3>
-                  <p className="text-xs text-neutral-400">
+                  <p className="text-xs text-[var(--text-muted)]">
                     Harga Jual: {formatRp(activeMenu?.price || 0)} • Estimasi Margin:{' '}
                     <span className="text-[#22C55E] font-bold">{liveMargin}%</span>
                   </p>
                 </div>
                 <div className="text-right">
-                  <div className="text-xs text-neutral-400">Total HPP (COGS)</div>
-                  <div className="text-lg font-bold text-[#D4A373] tabular-nums">
+                  <div className="text-xs text-[var(--text-muted)]">Total HPP (COGS)</div>
+                  <div className="text-lg font-bold text-[var(--accent-warm)] tabular-nums">
                     {formatRp(liveCogs)}
                   </div>
                 </div>
@@ -400,11 +400,11 @@ export const InventoryPage: React.FC<InventoryPageProps> = ({ role, refreshSigna
 
               {/* Form Tambah Bahan ke Resep (khusus Owner) */}
               {role === 'owner' && (
-                <div className="p-3 rounded-xl bg-[#1A1A1A] border border-[#333333] flex flex-wrap gap-2 items-center">
+                <div className="p-3 rounded-xl bg-[var(--bg-app)] border border-[var(--border-subtle)] flex flex-wrap gap-2 items-center">
                   <select
                     value={addIngId}
                     onChange={(e) => setAddIngId(e.target.value)}
-                    className="flex-1 min-w-[160px] min-h-[40px] px-3 rounded-lg bg-[#242424] border border-[#333333] text-xs text-white"
+                    className="flex-1 min-w-[160px] min-h-[40px] px-3 rounded-lg bg-[var(--bg-card)] border border-[var(--border-subtle)] text-xs text-[var(--text-main)]"
                   >
                     {ingredients.map((i) => (
                       <option key={i.id} value={i.id}>
@@ -418,12 +418,12 @@ export const InventoryPage: React.FC<InventoryPageProps> = ({ role, refreshSigna
                     min="0.1"
                     value={addQty}
                     onChange={(e) => setAddQty(e.target.value)}
-                    className="w-24 min-h-[40px] px-3 rounded-lg bg-[#242424] border border-[#333333] text-xs text-white"
+                    className="w-24 min-h-[40px] px-3 rounded-lg bg-[var(--bg-card)] border border-[var(--border-subtle)] text-xs text-[var(--text-main)]"
                   />
                   <button
                     type="button"
                     onClick={handleAddRecipeIngredient}
-                    className="min-h-[40px] px-3.5 rounded-lg bg-[#D4A373] text-black text-xs font-bold flex items-center gap-1 cursor-pointer"
+                    className="min-h-[40px] px-3.5 rounded-lg bg-[var(--accent-warm)] text-black text-xs font-bold flex items-center gap-1 cursor-pointer"
                   >
                     <Plus className="w-3.5 h-3.5" /> Tambah Bahan
                   </button>
@@ -434,11 +434,11 @@ export const InventoryPage: React.FC<InventoryPageProps> = ({ role, refreshSigna
                 {recipeRows.map((r) => (
                   <div
                     key={r.ingredientId}
-                    className="p-3 rounded-xl bg-[#1A1A1A] border border-[#333333] flex flex-wrap items-center justify-between gap-2 text-xs"
+                    className="p-3 rounded-xl bg-[var(--bg-app)] border border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-2 text-xs"
                   >
                     <div className="min-w-[140px]">
-                      <div className="font-semibold text-white">{r.ingredientName}</div>
-                      <div className="text-neutral-400">
+                      <div className="font-semibold text-[var(--text-main)]">{r.ingredientName}</div>
+                      <div className="text-[var(--text-muted)]">
                         {formatRp(r.costPerUnit)}/{r.unit}
                       </div>
                     </div>
@@ -457,13 +457,13 @@ export const InventoryPage: React.FC<InventoryPageProps> = ({ role, refreshSigna
                               )
                             );
                           }}
-                          className="w-20 min-h-[36px] px-2.5 rounded-lg bg-[#242424] border border-[#333333] text-right text-white"
+                          className="w-20 min-h-[36px] px-2.5 rounded-lg bg-[var(--bg-card)] border border-[var(--border-subtle)] text-right text-[var(--text-main)]"
                         />
                       ) : (
-                        <span className="font-semibold text-white">{r.quantity}</span>
+                        <span className="font-semibold text-[var(--text-main)]">{r.quantity}</span>
                       )}
-                      <span className="text-neutral-400 w-8">{r.unit}</span>
-                      <span className="font-bold text-[#D4A373] tabular-nums w-24 text-right">
+                      <span className="text-[var(--text-muted)] w-8">{r.unit}</span>
+                      <span className="font-bold text-[var(--accent-warm)] tabular-nums w-24 text-right">
                         {formatRp(r.quantity * r.costPerUnit)}
                       </span>
                       {role === 'owner' && (
@@ -474,7 +474,7 @@ export const InventoryPage: React.FC<InventoryPageProps> = ({ role, refreshSigna
                               prev.filter((row) => row.ingredientId !== r.ingredientId)
                             )
                           }
-                          className="p-1.5 text-neutral-500 hover:text-[#EF4444] cursor-pointer"
+                          className="p-1.5 text-[var(--text-muted)] hover:text-[#EF4444] cursor-pointer"
                         >
                           <Trash2 className="w-4 h-4" />
                         </button>
@@ -490,7 +490,7 @@ export const InventoryPage: React.FC<InventoryPageProps> = ({ role, refreshSigna
                 type="button"
                 disabled={savingBom}
                 onClick={handleSaveRecipe}
-                className="w-full min-h-[46px] rounded-xl bg-[#FF6B35] hover:bg-[#ff571a] text-white text-sm font-bold flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full min-h-[46px] rounded-xl bg-[var(--accent-cta)] hover:bg-[#ff571a] text-white text-sm font-bold flex items-center justify-center gap-2 cursor-pointer"
               >
                 <Save className="w-4 h-4" />
                 {savingBom ? 'Menyimpan...' : 'Simpan Resep & Perbarui HPP'}
@@ -505,9 +505,9 @@ export const InventoryPage: React.FC<InventoryPageProps> = ({ role, refreshSigna
         <div className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
           <form
             onSubmit={handleStockAction}
-            className="bg-[#242424] border border-[#333333] rounded-2xl w-full max-w-md p-6 space-y-4"
+            className="bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-2xl w-full max-w-md p-6 space-y-4"
           >
-            <h3 className="text-base font-bold text-white">
+            <h3 className="text-base font-bold text-[var(--text-main)]">
               {modal.type === 'edit'
                 ? `Edit Harga & Min Stok: ${modal.ing.name}`
                 : modal.type === 'restock'
@@ -518,7 +518,7 @@ export const InventoryPage: React.FC<InventoryPageProps> = ({ role, refreshSigna
             {modal.type === 'edit' ? (
               <>
                 <div>
-                  <label className="block text-xs text-neutral-400 mb-1">
+                  <label className="block text-xs text-[var(--text-muted)] mb-1">
                     Harga Beli per {modal.ing.unit} (Rp) — Mempengaruhi HPP
                   </label>
                   <input
@@ -527,11 +527,11 @@ export const InventoryPage: React.FC<InventoryPageProps> = ({ role, refreshSigna
                     required
                     value={costInput}
                     onChange={(e) => setCostInput(e.target.value)}
-                    className="w-full min-h-[44px] px-3 rounded-xl bg-[#1A1A1A] border border-[#333333] text-sm text-white"
+                    className="w-full min-h-[44px] px-3 rounded-xl bg-[var(--bg-app)] border border-[var(--border-subtle)] text-sm text-[var(--text-main)]"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs text-neutral-400 mb-1">
+                  <label className="block text-xs text-[var(--text-muted)] mb-1">
                     Batas Minimum Alert ({modal.ing.unit})
                   </label>
                   <input
@@ -540,14 +540,14 @@ export const InventoryPage: React.FC<InventoryPageProps> = ({ role, refreshSigna
                     required
                     value={minStockInput}
                     onChange={(e) => setMinStockInput(e.target.value)}
-                    className="w-full min-h-[44px] px-3 rounded-xl bg-[#1A1A1A] border border-[#333333] text-sm text-white"
+                    className="w-full min-h-[44px] px-3 rounded-xl bg-[var(--bg-app)] border border-[var(--border-subtle)] text-sm text-[var(--text-main)]"
                   />
                 </div>
               </>
             ) : (
               <>
                 <div>
-                  <label className="block text-xs text-neutral-400 mb-1">
+                  <label className="block text-xs text-[var(--text-muted)] mb-1">
                     {modal.type === 'restock'
                       ? `Jumlah masuk (${modal.ing.unit})`
                       : `Stok fisik aktual (${modal.ing.unit}) — Sistem: ${modal.ing.currentStock}`}
@@ -558,18 +558,18 @@ export const InventoryPage: React.FC<InventoryPageProps> = ({ role, refreshSigna
                     required
                     value={qtyInput}
                     onChange={(e) => setQtyInput(e.target.value)}
-                    className="w-full min-h-[44px] px-3 rounded-xl bg-[#1A1A1A] border border-[#333333] text-sm text-white"
+                    className="w-full min-h-[44px] px-3 rounded-xl bg-[var(--bg-app)] border border-[var(--border-subtle)] text-sm text-[var(--text-main)]"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs text-neutral-400 mb-1">Catatan / Alasan</label>
+                  <label className="block text-xs text-[var(--text-muted)] mb-1">Catatan / Alasan</label>
                   <input
                     type="text"
                     required={modal.type === 'opname'}
                     value={reasonInput}
                     onChange={(e) => setReasonInput(e.target.value)}
                     placeholder="Contoh: Rusak, tumpah, kadaluarsa, atau restock..."
-                    className="w-full min-h-[44px] px-3 rounded-xl bg-[#1A1A1A] border border-[#333333] text-sm text-white"
+                    className="w-full min-h-[44px] px-3 rounded-xl bg-[var(--bg-app)] border border-[var(--border-subtle)] text-sm text-[var(--text-main)]"
                   />
                 </div>
               </>
@@ -579,13 +579,13 @@ export const InventoryPage: React.FC<InventoryPageProps> = ({ role, refreshSigna
               <button
                 type="button"
                 onClick={() => setModal(null)}
-                className="flex-1 min-h-[44px] rounded-xl bg-[#1A1A1A] border border-[#333333] text-xs text-neutral-300 cursor-pointer"
+                className="flex-1 min-h-[44px] rounded-xl bg-[var(--bg-app)] border border-[var(--border-subtle)] text-xs text-[var(--text-main)] cursor-pointer"
               >
                 Batal
               </button>
               <button
                 type="submit"
-                className="flex-1 min-h-[44px] rounded-xl bg-[#FF6B35] text-xs font-bold text-white cursor-pointer"
+                className="flex-1 min-h-[44px] rounded-xl bg-[var(--accent-cta)] text-xs font-bold text-white cursor-pointer"
               >
                 Simpan
               </button>

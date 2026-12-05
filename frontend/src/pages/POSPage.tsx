@@ -15,7 +15,7 @@ import {
   Coffee,
   Cookie,
   Package,
-  Sparkles,
+  Layers,
   X,
 } from 'lucide-react';
 import type { Category, Customer, DiningTable, MenuItem, Order, SystemSettings } from '../types';
@@ -41,10 +41,10 @@ interface POSPageProps {
 }
 
 const CAT_ACCENTS: Record<string, string> = {
-  makanan: 'from-[#3A281E] to-[#261E19] border-[#D4A373]/40 text-[#F3D5B5]',
-  minuman: 'from-[#202F2B] to-[#1A2421] border-[#22C55E]/35 text-[#BBF7D0]',
-  camilan: 'from-[#38251C] to-[#241B17] border-[#FF6B35]/40 text-[#FED7AA]',
-  paket: 'from-[#2E271E] to-[#211E1A] border-[#EAB308]/40 text-[#FEF08A]',
+  makanan: 'bg-[var(--bg-card)] border-[var(--border-subtle)] text-[var(--text-main)]',
+  minuman: 'bg-[var(--bg-card)] border-[var(--border-subtle)] text-[var(--text-main)]',
+  camilan: 'bg-[var(--bg-card)] border-[var(--border-subtle)] text-[var(--text-main)]',
+  paket: 'bg-[var(--bg-card)] border-[var(--border-subtle)] text-[var(--text-main)]',
 };
 
 const CAT_ICONS: Record<string, React.FC<{ className?: string }>> = {
@@ -275,18 +275,18 @@ export const POSPage: React.FC<POSPageProps> = ({ settings, refreshSignal }) => 
         {/* Top Controls */}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="relative flex-1 min-w-[220px] max-w-md">
-            <Search className="w-4 h-4 text-neutral-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-[var(--text-muted)] absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               ref={searchRef}
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Cari menu Kedai Kiry... (F2)"
-              className="w-full min-h-[44px] pl-10 pr-4 rounded-xl bg-[#242424] border border-[#333333] text-sm text-white placeholder:text-neutral-500 focus:outline-none focus:border-[#D4A373]"
+              placeholder="Cari menu... (F2)"
+              className="w-full min-h-[44px] pl-10 pr-4 rounded-xl bg-[var(--bg-card)] border border-[var(--border-subtle)] text-sm text-[var(--text-main)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--accent-warm)]"
             />
           </div>
 
           <div className="flex items-center gap-2">
-            <div className="flex bg-[#242424] border border-[#333333] rounded-xl p-1">
+            <div className="flex bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-xl p-1">
               <button
                 type="button"
                 onClick={() => {
@@ -294,7 +294,7 @@ export const POSPage: React.FC<POSPageProps> = ({ settings, refreshSignal }) => 
                   setViewingOrder(null);
                 }}
                 className={`min-h-[36px] px-3.5 rounded-lg text-xs font-semibold cursor-pointer transition ${
-                  orderType === 'dine_in' ? 'bg-[#D4A373] text-black' : 'text-neutral-400'
+                  orderType === 'dine_in' ? 'bg-[var(--accent-warm)] text-black' : 'text-[var(--text-muted)]'
                 }`}
               >
                 Dine-in
@@ -306,7 +306,7 @@ export const POSPage: React.FC<POSPageProps> = ({ settings, refreshSignal }) => 
                   setViewingOrder(null);
                 }}
                 className={`min-h-[36px] px-3.5 rounded-lg text-xs font-semibold cursor-pointer transition ${
-                  orderType === 'take_away' ? 'bg-[#D4A373] text-black' : 'text-neutral-400'
+                  orderType === 'take_away' ? 'bg-[var(--accent-warm)] text-black' : 'text-[var(--text-muted)]'
                 }`}
               >
                 Take-away
@@ -316,9 +316,9 @@ export const POSPage: React.FC<POSPageProps> = ({ settings, refreshSignal }) => 
             <button
               type="button"
               onClick={() => setShowTableModal(true)}
-              className="min-h-[44px] px-4 rounded-xl bg-[#242424] border border-[#333333] hover:border-[#D4A373] text-xs font-semibold text-white flex items-center gap-2 cursor-pointer"
+              className="min-h-[44px] px-4 rounded-xl bg-[var(--bg-card)] border border-[var(--border-subtle)] hover:border-[var(--accent-warm)] text-xs font-semibold text-[var(--text-main)] flex items-center gap-2 cursor-pointer"
             >
-              <MapPin className="w-4 h-4 text-[#D4A373]" />
+              <MapPin className="w-4 h-4 text-[var(--accent-warm)]" />
               {selectedTable ? selectedTable.name : 'Denah Meja'}
             </button>
           </div>
@@ -331,35 +331,35 @@ export const POSPage: React.FC<POSPageProps> = ({ settings, refreshSignal }) => 
             onClick={() => setSelectedCategory('all')}
             className={`p-3 rounded-xl border text-left transition cursor-pointer min-h-[74px] flex flex-col justify-between ${
               selectedCategory === 'all'
-                ? 'bg-[#D4A373]/20 border-[#D4A373] text-white'
-                : 'bg-[#242424] border-[#333333] text-neutral-300 hover:border-[#D4A373]/50'
+                ? 'bg-[var(--bg-elevated)] border-[var(--accent-warm)] text-[var(--text-main)] ring-1 ring-[var(--accent-warm)]'
+                : 'bg-[var(--bg-card)] border-[var(--border-subtle)] text-[var(--text-muted)] hover:border-[var(--accent-warm)]'
             }`}
           >
-            <Sparkles className="w-4 h-4 text-[#D4A373]" />
+            <Layers className="w-4 h-4 text-[var(--accent-warm)]" />
             <div>
-              <div className="text-sm font-bold">Semua</div>
-              <div className="text-[11px] text-neutral-400">{menuItems.length} item</div>
+              <div className="text-sm font-bold text-[var(--text-main)]">Semua Menu</div>
+              <div className="text-[11px] text-[var(--text-muted)]">{menuItems.length} item</div>
             </div>
           </button>
 
           {categories.map((cat) => {
             const Icon = CAT_ICONS[cat.icon] || Utensils;
             const countItems = menuItems.filter((m) => m.categoryId === cat.id).length;
-            const accent = CAT_ACCENTS[cat.slug] || 'from-[#2A2A2A] to-[#242424] border-[#333333] text-white';
+            const accent = CAT_ACCENTS[cat.slug] || 'bg-[var(--bg-card)] border-[var(--border-subtle)] text-[var(--text-main)]';
             const active = selectedCategory === cat.id;
             return (
               <button
                 key={cat.id}
                 type="button"
                 onClick={() => setSelectedCategory(cat.id)}
-                className={`p-3 rounded-xl border bg-gradient-to-br text-left transition cursor-pointer min-h-[74px] flex flex-col justify-between ${accent} ${
-                  active ? 'ring-2 ring-[#D4A373]' : 'opacity-85 hover:opacity-100'
+                className={`p-3 rounded-xl border text-left transition cursor-pointer min-h-[74px] flex flex-col justify-between ${accent} ${
+                  active ? 'bg-[var(--bg-elevated)] border-[var(--accent-warm)] ring-1 ring-[var(--accent-warm)]' : 'hover:border-[var(--accent-warm)]'
                 }`}
               >
-                <Icon className="w-4 h-4" />
+                <Icon className="w-4 h-4 text-[var(--accent-warm)]" />
                 <div>
-                  <div className="text-sm font-bold text-white">{cat.name}</div>
-                  <div className="text-[11px] opacity-80">{countItems} menu</div>
+                  <div className="text-sm font-bold text-[var(--text-main)]">{cat.name}</div>
+                  <div className="text-[11px] text-[var(--text-muted)]">{countItems} menu</div>
                 </div>
               </button>
             );
@@ -379,14 +379,14 @@ export const POSPage: React.FC<POSPageProps> = ({ settings, refreshSignal }) => 
                   onClick={() => addToCart(item)}
                   className={`rounded-xl border p-3.5 flex flex-col justify-between min-h-[132px] transition relative overflow-hidden ${
                     !item.isAvailable
-                      ? 'bg-[#242424]/50 border-[#333333] opacity-50 cursor-not-allowed'
+                      ? 'bg-[var(--bg-card)]/50 border-[var(--border-subtle)] opacity-50 cursor-not-allowed'
                       : inCartQty > 0
-                        ? 'bg-[#2A241E] border-[#D4A373] cursor-pointer'
-                        : 'bg-[#242424] border-[#333333] hover:border-[#D4A373]/60 cursor-pointer'
+                        ? 'bg-[var(--bg-elevated)] border-[var(--accent-warm)] cursor-pointer'
+                        : 'bg-[var(--bg-card)] border-[var(--border-subtle)] hover:border-[var(--accent-warm)]/60 cursor-pointer'
                   }`}
                 >
-                  <div className="border-l-2 border-[#D4A373] pl-2.5">
-                    <div className="flex items-center justify-between gap-1 text-[10px] text-neutral-400 mb-1">
+                  <div className="border-l-2 border-[var(--accent-warm)] pl-2.5">
+                    <div className="flex items-center justify-between gap-1 text-[10px] text-[var(--text-muted)] mb-1">
                       <span className="uppercase tracking-wider">
                         {item.prepStation === 'bar' ? 'Barista' : 'Kitchen'}
                       </span>
@@ -396,13 +396,13 @@ export const POSPage: React.FC<POSPageProps> = ({ settings, refreshSignal }) => 
                         </span>
                       )}
                     </div>
-                    <h4 className="text-sm font-semibold text-white leading-snug line-clamp-2">
+                    <h4 className="text-sm font-semibold text-[var(--text-main)] leading-snug line-clamp-2">
                       {item.name}
                     </h4>
                   </div>
 
                   <div className="flex items-center justify-between mt-3 pt-2">
-                    <span className="text-sm font-bold text-[#D4A373] tabular-nums">
+                    <span className="text-sm font-bold text-[var(--accent-warm)] tabular-nums">
                       {formatRp(item.price)}
                     </span>
                     <div className="flex items-center gap-1.5" onClick={(e) => e.stopPropagation()}>
@@ -414,7 +414,7 @@ export const POSPage: React.FC<POSPageProps> = ({ settings, refreshSignal }) => 
                               const first = cart.find((c) => c.menuItem.id === item.id);
                               if (first) updateCartQty(first.key, -1);
                             }}
-                            className="w-9 h-9 rounded-lg bg-[#1A1A1A] border border-[#333333] flex items-center justify-center text-white cursor-pointer"
+                            className="w-9 h-9 rounded-lg bg-[var(--bg-app)] border border-[var(--border-subtle)] flex items-center justify-center text-[var(--text-main)] cursor-pointer"
                           >
                             <Minus className="w-3.5 h-3.5" />
                           </button>
@@ -427,7 +427,7 @@ export const POSPage: React.FC<POSPageProps> = ({ settings, refreshSignal }) => 
                         type="button"
                         disabled={!item.isAvailable}
                         onClick={() => addToCart(item)}
-                        className="w-9 h-9 rounded-lg bg-[#D4A373]/20 border border-[#D4A373]/40 text-[#D4A373] flex items-center justify-center cursor-pointer disabled:opacity-40"
+                        className="w-9 h-9 rounded-lg bg-[var(--accent-warm)]/20 border border-[var(--accent-warm)]/40 text-[var(--accent-warm)] flex items-center justify-center cursor-pointer disabled:opacity-40"
                       >
                         <Plus className="w-3.5 h-3.5" />
                       </button>
@@ -440,12 +440,12 @@ export const POSPage: React.FC<POSPageProps> = ({ settings, refreshSignal }) => 
         </div>
 
         {/* Bottom Active Orders Bar (ala CosyPOS) */}
-        <div className="bg-[#242424] border border-[#333333] rounded-xl p-2.5 flex items-center gap-2.5 overflow-x-auto">
-          <span className="text-[11px] font-semibold text-neutral-400 px-2 shrink-0">
+        <div className="bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-xl p-2.5 flex items-center gap-2.5 overflow-x-auto">
+          <span className="text-[11px] font-semibold text-[var(--text-muted)] px-2 shrink-0">
             Pesanan Aktif ({activeOrders.length})
           </span>
           {activeOrders.length === 0 && (
-            <span className="text-xs text-neutral-500">Belum ada pesanan aktif</span>
+            <span className="text-xs text-[var(--text-muted)]">Belum ada pesanan aktif</span>
           )}
           {activeOrders.map((ord) => {
             const isSelected = viewingOrder?.id === ord.id;
@@ -454,7 +454,7 @@ export const POSPage: React.FC<POSPageProps> = ({ settings, refreshSignal }) => 
                 ? 'bg-[#22C55E]/20 text-[#22C55E]'
                 : ord.kdsStatus === 'preparing'
                   ? 'bg-[#EAB308]/20 text-[#EAB308]'
-                  : 'bg-neutral-700 text-neutral-300';
+                  : 'bg-neutral-700 text-[var(--text-main)]';
             return (
               <button
                 key={ord.id}
@@ -462,21 +462,21 @@ export const POSPage: React.FC<POSPageProps> = ({ settings, refreshSignal }) => 
                 onClick={() => setViewingOrder(ord)}
                 className={`shrink-0 px-3 py-2 rounded-xl border text-left flex items-center gap-2.5 cursor-pointer transition ${
                   isSelected
-                    ? 'bg-[#D4A373]/15 border-[#D4A373]'
-                    : 'bg-[#1A1A1A] border-[#333333] hover:border-[#D4A373]/50'
+                    ? 'bg-[var(--accent-warm)]/15 border-[var(--accent-warm)]'
+                    : 'bg-[var(--bg-app)] border-[var(--border-subtle)] hover:border-[var(--accent-warm)]/50'
                 }`}
               >
-                <span className="w-8 h-8 rounded-lg bg-[#D4A373]/20 text-[#D4A373] font-bold text-xs flex items-center justify-center">
+                <span className="w-8 h-8 rounded-lg bg-[var(--accent-warm)]/20 text-[var(--accent-warm)] font-bold text-xs flex items-center justify-center">
                   {ord.tableName ? ord.tableName.replace('Meja ', 'M') : ord.queueNumber || 'TA'}
                 </span>
                 <div>
-                  <div className="text-xs font-semibold text-white flex items-center gap-1.5">
+                  <div className="text-xs font-semibold text-[var(--text-main)] flex items-center gap-1.5">
                     {ord.customerName || ord.tableName || ord.orderNumber}
                     <span className={`text-[10px] px-1.5 py-0.5 rounded-full ${kdsBadge}`}>
                       {ord.kdsStatus}
                     </span>
                   </div>
-                  <div className="text-[11px] text-neutral-400 tabular-nums">
+                  <div className="text-[11px] text-[var(--text-muted)] tabular-nums">
                     {ord.orderNumber} • {formatRp(ord.remainingAmount ?? ord.totalAmount)}
                   </div>
                 </div>
@@ -490,19 +490,19 @@ export const POSPage: React.FC<POSPageProps> = ({ settings, refreshSignal }) => 
       <div
         className={`${
           mobileCartOpen ? 'fixed inset-0 z-40 flex' : 'hidden'
-        } lg:static lg:flex lg:w-[370px] bg-[#242424] border-t lg:border-t-0 lg:border-l border-[#333333] flex-col h-full shrink-0`}
+        } lg:static lg:flex lg:w-[370px] bg-[var(--bg-card)] border-t lg:border-t-0 lg:border-l border-[var(--border-subtle)] flex-col h-full shrink-0`}
       >
         {/* Header Panel Kanan */}
-        <div className="p-4 border-b border-[#333333] flex items-center justify-between">
+        <div className="p-4 border-b border-[var(--border-subtle)] flex items-center justify-between">
           <div>
-            <h3 className="text-base font-bold text-white">
+            <h3 className="text-base font-bold text-[var(--text-main)]">
               {viewingOrder
                 ? viewingOrder.tableName || `Take-away ${viewingOrder.queueNumber || ''}`
                 : orderType === 'dine_in'
                   ? selectedTable?.name || 'Pilih Meja (Dine-in)'
                   : 'Pesanan Take-away'}
             </h3>
-            <p className="text-xs text-neutral-400">
+            <p className="text-xs text-[var(--text-muted)]">
               {viewingOrder
                 ? `${viewingOrder.orderNumber} • Status: ${viewingOrder.kdsStatus.toUpperCase()}`
                 : selectedMember
@@ -515,7 +515,7 @@ export const POSPage: React.FC<POSPageProps> = ({ settings, refreshSignal }) => 
               <button
                 type="button"
                 onClick={() => setViewingOrder(null)}
-                className="px-2.5 py-1.5 rounded-lg bg-[#1A1A1A] border border-[#333333] text-xs text-[#D4A373] cursor-pointer"
+                className="px-2.5 py-1.5 rounded-lg bg-[var(--bg-app)] border border-[var(--border-subtle)] text-xs text-[var(--accent-warm)] cursor-pointer"
               >
                 + Order Baru
               </button>
@@ -523,7 +523,7 @@ export const POSPage: React.FC<POSPageProps> = ({ settings, refreshSignal }) => 
             <button
               type="button"
               onClick={() => setMobileCartOpen(false)}
-              className="lg:hidden p-2 rounded-lg bg-[#1A1A1A] border border-[#333333] text-neutral-300 cursor-pointer"
+              className="lg:hidden p-2 rounded-lg bg-[var(--bg-app)] border border-[var(--border-subtle)] text-[var(--text-main)] cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -532,28 +532,28 @@ export const POSPage: React.FC<POSPageProps> = ({ settings, refreshSignal }) => 
 
         {/* Take-away Customer Name / Member Lookup (untuk draft baru) */}
         {!viewingOrder && (
-          <div className="p-3 border-b border-[#333333] space-y-2 bg-[#1F1F1F]">
+          <div className="p-3 border-b border-[var(--border-subtle)] space-y-2 bg-[var(--bg-sidebar)]">
             {orderType === 'take_away' && (
               <input
                 value={customerNameInput}
                 onChange={(e) => setCustomerNameInput(e.target.value)}
                 placeholder="Nama pelanggan Take-away (wajib)..."
-                className="w-full min-h-[40px] px-3 rounded-lg bg-[#1A1A1A] border border-[#333333] text-xs text-white"
+                className="w-full min-h-[40px] px-3 rounded-lg bg-[var(--bg-app)] border border-[var(--border-subtle)] text-xs text-[var(--text-main)]"
               />
             )}
 
             <div className="relative">
               <div className="flex items-center gap-2">
-                <UserPlus className="w-4 h-4 text-neutral-400 shrink-0" />
+                <UserPlus className="w-4 h-4 text-[var(--text-muted)] shrink-0" />
                 <input
                   value={memberQuery}
                   onChange={(e) => setMemberQuery(e.target.value)}
                   placeholder="Cari member (nama / WhatsApp)..."
-                  className="w-full min-h-[38px] px-3 rounded-lg bg-[#1A1A1A] border border-[#333333] text-xs text-white"
+                  className="w-full min-h-[38px] px-3 rounded-lg bg-[var(--bg-app)] border border-[var(--border-subtle)] text-xs text-[var(--text-main)]"
                 />
               </div>
               {memberResults.length > 0 && (
-                <div className="absolute z-20 left-0 right-0 mt-1 bg-[#1A1A1A] border border-[#333333] rounded-xl shadow-xl max-h-40 overflow-y-auto">
+                <div className="absolute z-20 left-0 right-0 mt-1 bg-[var(--bg-app)] border border-[var(--border-subtle)] rounded-xl shadow-xl max-h-40 overflow-y-auto">
                   {memberResults.map((c) => (
                     <button
                       key={c.id}
@@ -563,10 +563,10 @@ export const POSPage: React.FC<POSPageProps> = ({ settings, refreshSignal }) => 
                         setMemberQuery('');
                         setMemberResults([]);
                       }}
-                      className="w-full px-3 py-2 text-left text-xs hover:bg-[#242424] flex justify-between cursor-pointer"
+                      className="w-full px-3 py-2 text-left text-xs hover:bg-[var(--bg-card)] flex justify-between cursor-pointer"
                     >
-                      <span className="text-white font-medium">{c.name}</span>
-                      <span className="text-[#D4A373]">
+                      <span className="text-[var(--text-main)] font-medium">{c.name}</span>
+                      <span className="text-[var(--accent-warm)]">
                         {c.tier} • {c.points} pts
                       </span>
                     </button>
@@ -576,8 +576,8 @@ export const POSPage: React.FC<POSPageProps> = ({ settings, refreshSignal }) => 
             </div>
 
             {selectedMember && selectedMember.points > 0 && (
-              <div className="flex items-center justify-between text-xs bg-[#D4A373]/10 border border-[#D4A373]/30 rounded-lg px-2.5 py-1.5">
-                <span className="text-[#D4A373]">
+              <div className="flex items-center justify-between text-xs bg-[var(--accent-warm)]/10 border border-[var(--accent-warm)]/30 rounded-lg px-2.5 py-1.5">
+                <span className="text-[var(--accent-warm)]">
                   Tukar poin ({selectedMember.points} tersedia)
                 </span>
                 <input
@@ -590,7 +590,7 @@ export const POSPage: React.FC<POSPageProps> = ({ settings, refreshSignal }) => 
                       Math.min(selectedMember.points, Math.max(0, Number(e.target.value) || 0))
                     )
                   }
-                  className="w-16 px-2 py-0.5 rounded bg-[#1A1A1A] border border-[#333333] text-right text-white"
+                  className="w-16 px-2 py-0.5 rounded bg-[var(--bg-app)] border border-[var(--border-subtle)] text-right text-[var(--text-main)]"
                 />
               </div>
             )}
@@ -605,16 +605,16 @@ export const POSPage: React.FC<POSPageProps> = ({ settings, refreshSignal }) => 
                 key={item.id}
                 className={`p-3 rounded-xl border ${
                   item.status === 'void'
-                    ? 'bg-[#1A1A1A]/50 border-[#EF4444]/30 opacity-50 line-through'
-                    : 'bg-[#1A1A1A] border-[#333333]'
+                    ? 'bg-[var(--bg-app)]/50 border-[#EF4444]/30 opacity-50 line-through'
+                    : 'bg-[var(--bg-app)] border-[var(--border-subtle)]'
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-semibold text-white">
+                  <span className="text-xs font-semibold text-[var(--text-main)]">
                     {item.quantity}x {item.menuName}
                   </span>
                   <div className="flex items-center gap-2">
-                    <span className="text-xs font-bold text-[#D4A373] tabular-nums">
+                    <span className="text-xs font-bold text-[var(--accent-warm)] tabular-nums">
                       {formatRp(item.unitPrice * item.quantity)}
                     </span>
                     {item.status === 'active' && !item.isPaid && (
@@ -622,7 +622,7 @@ export const POSPage: React.FC<POSPageProps> = ({ settings, refreshSignal }) => 
                         type="button"
                         title="Void item (PIN)"
                         onClick={() => setVoidTarget({ orderItemId: item.id, itemName: item.menuName })}
-                        className="text-neutral-500 hover:text-[#EF4444] cursor-pointer"
+                        className="text-[var(--text-muted)] hover:text-[#EF4444] cursor-pointer"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
@@ -630,32 +630,32 @@ export const POSPage: React.FC<POSPageProps> = ({ settings, refreshSignal }) => 
                   </div>
                 </div>
                 {(item.variant || item.notes) && (
-                  <p className="text-[11px] text-neutral-400 mt-1">
+                  <p className="text-[11px] text-[var(--text-muted)] mt-1">
                     {[item.variant, item.notes].filter(Boolean).join(' • ')}
                   </p>
                 )}
               </div>
             ))
           ) : cart.length === 0 ? (
-            <div className="h-full flex flex-col items-center justify-center text-neutral-500 text-xs gap-2 py-8">
+            <div className="h-full flex flex-col items-center justify-center text-[var(--text-muted)] text-xs gap-2 py-8">
               <EmptyCartIllustration />
-              <span>Klik menu di sebelah kiri untuk mulai order</span>
+              <span>Pilih menu di sebelah kiri untuk mulai mencatat</span>
             </div>
           ) : (
             cart.map((c) => (
-              <div key={c.key} className="p-3 rounded-xl bg-[#1A1A1A] border border-[#333333] space-y-2">
+              <div key={c.key} className="p-3 rounded-xl bg-[var(--bg-app)] border border-[var(--border-subtle)] space-y-2">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-semibold text-white">
-                    {c.menuItem.name} <span className="text-neutral-400">x{c.quantity}</span>
+                  <span className="text-xs font-semibold text-[var(--text-main)]">
+                    {c.menuItem.name} <span className="text-[var(--text-muted)]">x{c.quantity}</span>
                   </span>
                   <div className="flex items-center gap-2">
-                    <span className="text-xs font-bold text-[#D4A373] tabular-nums">
+                    <span className="text-xs font-bold text-[var(--accent-warm)] tabular-nums">
                       {formatRp(c.menuItem.price * c.quantity)}
                     </span>
                     <button
                       type="button"
                       onClick={() => updateCartQty(c.key, -c.quantity)}
-                      className="text-neutral-500 hover:text-[#EF4444] cursor-pointer"
+                      className="text-[var(--text-muted)] hover:text-[#EF4444] cursor-pointer"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                     </button>
@@ -666,7 +666,7 @@ export const POSPage: React.FC<POSPageProps> = ({ settings, refreshSignal }) => 
                     <select
                       value={c.variant}
                       onChange={(e) => updateCartMeta(c.key, { variant: e.target.value })}
-                      className="px-2 py-1 rounded bg-[#242424] border border-[#333333] text-[11px] text-neutral-200"
+                      className="px-2 py-1 rounded bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[11px] text-[var(--text-main)]"
                     >
                       {c.menuItem.variants.map((v) => (
                         <option key={v} value={v}>
@@ -679,7 +679,7 @@ export const POSPage: React.FC<POSPageProps> = ({ settings, refreshSignal }) => 
                     value={c.notes}
                     onChange={(e) => updateCartMeta(c.key, { notes: e.target.value })}
                     placeholder="Catatan (less ice, pedas)..."
-                    className="flex-1 px-2 py-1 rounded bg-[#242424] border border-[#333333] text-[11px] text-white"
+                    className="flex-1 px-2 py-1 rounded bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[11px] text-[var(--text-main)]"
                   />
                 </div>
               </div>
@@ -688,7 +688,7 @@ export const POSPage: React.FC<POSPageProps> = ({ settings, refreshSignal }) => 
         </div>
 
         {/* Footer Summary & CTA */}
-        <div className="p-4 border-t border-[#333333] bg-[#1F1F1F] space-y-3">
+        <div className="p-4 border-t border-[var(--border-subtle)] bg-[var(--bg-sidebar)] space-y-3">
           {toast && (
             <div
               className={`p-2.5 rounded-xl text-xs font-medium border ${
@@ -702,7 +702,7 @@ export const POSPage: React.FC<POSPageProps> = ({ settings, refreshSignal }) => 
           )}
 
           <div className="space-y-1 text-xs">
-            <div className="flex justify-between text-neutral-400">
+            <div className="flex justify-between text-[var(--text-muted)]">
               <span>Subtotal</span>
               <span className="tabular-nums">
                 {formatRp(viewingOrder ? viewingOrder.subtotal : draftSummary.subtotal)}
@@ -716,21 +716,21 @@ export const POSPage: React.FC<POSPageProps> = ({ settings, refreshSignal }) => 
                 </span>
               </div>
             )}
-            <div className="flex justify-between text-neutral-400">
+            <div className="flex justify-between text-[var(--text-muted)]">
               <span>Service Charge ({settings?.serviceChargeRate ?? 5}%)</span>
               <span className="tabular-nums">
                 {formatRp(viewingOrder ? viewingOrder.serviceChargeAmount : draftSummary.service)}
               </span>
             </div>
-            <div className="flex justify-between text-neutral-400">
+            <div className="flex justify-between text-[var(--text-muted)]">
               <span>PB1 / Pajak ({settings?.taxRate ?? 10}%)</span>
               <span className="tabular-nums">
                 {formatRp(viewingOrder ? viewingOrder.taxAmount : draftSummary.tax)}
               </span>
             </div>
-            <div className="flex justify-between text-base font-bold text-white pt-2 border-t border-[#333333]">
+            <div className="flex justify-between text-base font-bold text-[var(--text-main)] pt-2 border-t border-[var(--border-subtle)]">
               <span>Total</span>
-              <span className="text-[#FF6B35] tabular-nums">
+              <span className="text-[var(--accent-cta)] tabular-nums">
                 {formatRp(
                   viewingOrder
                     ? viewingOrder.remainingAmount ?? viewingOrder.totalAmount
@@ -745,21 +745,21 @@ export const POSPage: React.FC<POSPageProps> = ({ settings, refreshSignal }) => 
               <button
                 type="button"
                 onClick={() => setVoidTarget({})}
-                className="min-h-[46px] rounded-xl bg-[#1A1A1A] border border-[#EF4444]/40 text-[#EF4444] text-xs font-semibold flex items-center justify-center gap-1 cursor-pointer"
+                className="min-h-[46px] rounded-xl bg-[var(--bg-app)] border border-[#EF4444]/40 text-[#EF4444] text-xs font-semibold flex items-center justify-center gap-1 cursor-pointer"
               >
                 <ShieldAlert className="w-3.5 h-3.5" /> Void
               </button>
               <button
                 type="button"
                 onClick={() => setReceiptData({ order: viewingOrder, changeAmount: 0 })}
-                className="min-h-[46px] rounded-xl bg-[#1A1A1A] border border-[#333333] text-neutral-200 text-xs font-semibold flex items-center justify-center gap-1 cursor-pointer"
+                className="min-h-[46px] rounded-xl bg-[var(--bg-app)] border border-[var(--border-subtle)] text-[var(--text-main)] text-xs font-semibold flex items-center justify-center gap-1 cursor-pointer"
               >
                 <Printer className="w-3.5 h-3.5" /> Struk
               </button>
               <button
                 type="button"
                 onClick={() => setShowPayModal(true)}
-                className="min-h-[46px] rounded-xl bg-[#FF6B35] hover:bg-[#ff571a] text-white text-xs font-bold flex items-center justify-center gap-1 cursor-pointer"
+                className="min-h-[46px] rounded-xl bg-[var(--accent-cta)] hover:bg-[#ff571a] text-white text-xs font-bold flex items-center justify-center gap-1 cursor-pointer"
               >
                 <CreditCard className="w-3.5 h-3.5" /> Bayar (F8)
               </button>
@@ -769,7 +769,7 @@ export const POSPage: React.FC<POSPageProps> = ({ settings, refreshSignal }) => 
               type="button"
               disabled={cart.length === 0 || submitting}
               onClick={handleCreateOrder}
-              className="w-full min-h-[48px] rounded-xl bg-[#FF6B35] hover:bg-[#ff571a] disabled:opacity-40 text-white text-sm font-bold flex items-center justify-center gap-2 cursor-pointer transition"
+              className="w-full min-h-[48px] rounded-xl bg-[var(--accent-cta)] hover:bg-[#ff571a] disabled:opacity-40 text-white text-sm font-bold flex items-center justify-center gap-2 cursor-pointer transition"
             >
               <Send className="w-4 h-4" />
               {submitting ? 'Mengirim...' : 'Kirim ke Dapur'}
@@ -780,14 +780,14 @@ export const POSPage: React.FC<POSPageProps> = ({ settings, refreshSignal }) => 
 
       {/* Floating Cart Button khusus Mobile (< lg) */}
       {!mobileCartOpen && (
-        <div className="lg:hidden p-3 bg-[#171717] border-t border-[#333333] flex items-center justify-between gap-3">
+        <div className="lg:hidden p-3 bg-[var(--bg-sidebar)] border-t border-[var(--border-subtle)] flex items-center justify-between gap-3">
           <div>
-            <div className="text-[11px] text-neutral-400">
+            <div className="text-[11px] text-[var(--text-muted)]">
               {viewingOrder
                 ? `Tagihan ${viewingOrder.orderNumber}`
                 : `${cart.reduce((s, c) => s + c.quantity, 0)} item di keranjang`}
             </div>
-            <div className="text-sm font-bold text-[#FF6B35] tabular-nums">
+            <div className="text-sm font-bold text-[var(--accent-cta)] tabular-nums">
               {formatRp(
                 viewingOrder
                   ? viewingOrder.remainingAmount ?? viewingOrder.totalAmount
@@ -798,7 +798,7 @@ export const POSPage: React.FC<POSPageProps> = ({ settings, refreshSignal }) => 
           <button
             type="button"
             onClick={() => setMobileCartOpen(true)}
-            className="min-h-[44px] px-5 rounded-xl bg-[#FF6B35] text-white text-xs font-bold flex items-center gap-2 cursor-pointer"
+            className="min-h-[44px] px-5 rounded-xl bg-[var(--accent-cta)] text-white text-xs font-bold flex items-center gap-2 cursor-pointer"
           >
             <ShoppingBag className="w-4 h-4" />
             {viewingOrder ? 'Lihat Tagihan' : 'Buka Keranjang'}

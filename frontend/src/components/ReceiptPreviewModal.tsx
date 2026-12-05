@@ -19,15 +19,15 @@ export const ReceiptPreviewModal: React.FC<ReceiptPreviewModalProps> = ({
   const [paperWidth, setPaperWidth] = useState<'58mm' | '80mm'>('80mm');
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
-      <div className="bg-[#242424] border border-[#333333] rounded-2xl w-full max-w-md p-5 shadow-2xl">
+    <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
+      <div className="bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-2xl w-full max-w-md p-5 shadow-2xl">
         <div className="flex items-center justify-between mb-4">
-          <h3 className="text-base font-bold text-white">Preview Struk Thermal</h3>
+          <h3 className="text-base font-bold text-[var(--text-main)]">Preview Struk Thermal</h3>
           <div className="flex items-center gap-2">
             <button
               onClick={() => setPaperWidth('58mm')}
               className={`px-2.5 py-1 rounded-lg text-xs font-semibold cursor-pointer ${
-                paperWidth === '58mm' ? 'bg-[#D4A373] text-black' : 'bg-[#1A1A1A] text-neutral-300'
+                paperWidth === '58mm' ? 'bg-[var(--accent-warm)] text-white' : 'bg-[var(--bg-app)] text-[var(--text-main)]'
               }`}
             >
               58mm
@@ -35,14 +35,14 @@ export const ReceiptPreviewModal: React.FC<ReceiptPreviewModalProps> = ({
             <button
               onClick={() => setPaperWidth('80mm')}
               className={`px-2.5 py-1 rounded-lg text-xs font-semibold cursor-pointer ${
-                paperWidth === '80mm' ? 'bg-[#D4A373] text-black' : 'bg-[#1A1A1A] text-neutral-300'
+                paperWidth === '80mm' ? 'bg-[var(--accent-warm)] text-white' : 'bg-[var(--bg-app)] text-[var(--text-main)]'
               }`}
             >
               80mm
             </button>
             <button
               onClick={onClose}
-              className="p-1.5 rounded-lg bg-[#1A1A1A] text-neutral-400 hover:text-white cursor-pointer"
+              className="p-1.5 rounded-lg bg-[var(--bg-app)] text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -50,7 +50,7 @@ export const ReceiptPreviewModal: React.FC<ReceiptPreviewModalProps> = ({
         </div>
 
         {/* Thermal Paper Preview */}
-        <div className="bg-[#1A1A1A] p-4 rounded-xl flex justify-center max-h-[60vh] overflow-y-auto">
+        <div className="bg-[var(--bg-app)] p-4 rounded-xl flex justify-center max-h-[60vh] overflow-y-auto">
           <div
             id="thermal-receipt"
             style={{ width: paperWidth === '58mm' ? '220px' : '300px' }}
@@ -130,7 +130,7 @@ export const ReceiptPreviewModal: React.FC<ReceiptPreviewModalProps> = ({
 
             <div className="text-center border-t border-dashed border-neutral-400 pt-2 mt-3">
               <div>Terima kasih telah berkunjung</div>
-              <div>Powered by Saji POS</div>
+              <div>Kedai Kiry • Saji POS</div>
             </div>
           </div>
         </div>
@@ -138,13 +138,13 @@ export const ReceiptPreviewModal: React.FC<ReceiptPreviewModalProps> = ({
         <div className="flex gap-3 mt-4">
           <button
             onClick={onClose}
-            className="flex-1 min-h-[44px] rounded-xl bg-[#1A1A1A] border border-[#333333] text-sm font-medium text-neutral-300 cursor-pointer"
+            className="flex-1 min-h-[44px] rounded-xl bg-[var(--bg-app)] border border-[var(--border-subtle)] text-sm font-medium text-[var(--text-main)] cursor-pointer"
           >
             Tutup
           </button>
           <button
             onClick={() => window.print()}
-            className="flex-1 min-h-[44px] rounded-xl bg-[#FF6B35] hover:bg-[#ff571a] text-sm font-semibold text-white flex items-center justify-center gap-2 cursor-pointer"
+            className="flex-1 min-h-[44px] rounded-xl bg-[var(--accent-cta)] hover:opacity-90 text-sm font-semibold text-white flex items-center justify-center gap-2 cursor-pointer"
           >
             <Printer className="w-4 h-4" />
             Cetak Struk

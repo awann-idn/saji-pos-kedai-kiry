@@ -97,17 +97,17 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({ order, onClose, onPa
 
   return (
     <div className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
-      <div className="bg-[#242424] border border-[#333333] rounded-2xl w-full max-w-lg p-6 shadow-2xl max-h-[92vh] overflow-y-auto">
+      <div className="bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-2xl w-full max-w-lg p-6 shadow-2xl max-h-[92vh] overflow-y-auto">
         <div className="flex items-center justify-between mb-4">
           <div>
-            <h3 className="text-lg font-bold text-white">Pembayaran {order.orderNumber}</h3>
-            <p className="text-xs text-neutral-400">
+            <h3 className="text-lg font-bold text-[var(--text-main)]">Pembayaran {order.orderNumber}</h3>
+            <p className="text-xs text-[var(--text-muted)]">
               {order.tableName || order.customerName} • Sisa tagihan: {formatRp(remaining)}
             </p>
           </div>
           <button
             onClick={onClose}
-            className="p-2 rounded-xl bg-[#1A1A1A] text-neutral-400 hover:text-white cursor-pointer"
+            className="p-2 rounded-xl bg-[var(--bg-app)] text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -126,8 +126,8 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({ order, onClose, onPa
               onClick={() => setMode(m.id as typeof mode)}
               className={`min-h-[44px] rounded-xl text-xs font-semibold border transition cursor-pointer flex items-center justify-center gap-1.5 ${
                 mode === m.id
-                  ? 'bg-[#D4A373]/20 border-[#D4A373] text-[#D4A373]'
-                  : 'bg-[#1A1A1A] border-[#333333] text-neutral-300'
+                  ? 'bg-[var(--accent-warm)]/20 border-[var(--accent-warm)] text-[var(--accent-warm)]'
+                  : 'bg-[var(--bg-app)] border-[var(--border-subtle)] text-[var(--text-main)]'
               }`}
             >
               {m.id !== 'full' && <Split className="w-3.5 h-3.5" />}
@@ -137,15 +137,15 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({ order, onClose, onPa
         </div>
 
         {mode === 'split_equal' && (
-          <div className="mb-4 p-3 rounded-xl bg-[#1A1A1A] border border-[#333333] flex items-center justify-between">
-            <span className="text-xs text-neutral-300">Dibagi berapa orang?</span>
+          <div className="mb-4 p-3 rounded-xl bg-[var(--bg-app)] border border-[var(--border-subtle)] flex items-center justify-between">
+            <span className="text-xs text-[var(--text-main)]">Dibagi berapa orang?</span>
             <div className="flex items-center gap-2">
               {[2, 3, 4, 5].map((n) => (
                 <button
                   key={n}
                   onClick={() => setSplitParts(n)}
                   className={`w-9 h-9 rounded-lg text-xs font-bold cursor-pointer ${
-                    splitParts === n ? 'bg-[#D4A373] text-black' : 'bg-[#242424] text-neutral-300'
+                    splitParts === n ? 'bg-[var(--accent-warm)] text-black' : 'bg-[var(--bg-card)] text-[var(--text-main)]'
                   }`}
                 >
                   {n}
@@ -156,13 +156,13 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({ order, onClose, onPa
         )}
 
         {mode === 'split_item' && (
-          <div className="mb-4 p-3 rounded-xl bg-[#1A1A1A] border border-[#333333] max-h-40 overflow-y-auto space-y-2">
+          <div className="mb-4 p-3 rounded-xl bg-[var(--bg-app)] border border-[var(--border-subtle)] max-h-40 overflow-y-auto space-y-2">
             {activeItems.map((item) => {
               const checked = selectedItemIds.includes(item.id);
               return (
                 <label
                   key={item.id}
-                  className="flex items-center justify-between text-xs text-neutral-200 cursor-pointer"
+                  className="flex items-center justify-between text-xs text-[var(--text-main)] cursor-pointer"
                 >
                   <div className="flex items-center gap-2">
                     <input
@@ -187,9 +187,9 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({ order, onClose, onPa
         )}
 
         {/* Tagihan Sekarang */}
-        <div className="p-4 rounded-xl bg-[#1A1A1A] border border-[#333333] mb-4 flex items-center justify-between">
-          <span className="text-sm text-neutral-400">Nominal Dibayar Sekarang</span>
-          <span className="text-2xl font-bold text-[#FF6B35] tabular-nums">{formatRp(dueAmount)}</span>
+        <div className="p-4 rounded-xl bg-[var(--bg-app)] border border-[var(--border-subtle)] mb-4 flex items-center justify-between">
+          <span className="text-sm text-[var(--text-muted)]">Nominal Dibayar Sekarang</span>
+          <span className="text-2xl font-bold text-[var(--accent-cta)] tabular-nums">{formatRp(dueAmount)}</span>
         </div>
 
         {/* Metode Utama */}
@@ -211,8 +211,8 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({ order, onClose, onPa
                 }}
                 className={`min-h-[54px] rounded-xl border flex flex-col items-center justify-center gap-1 text-xs font-semibold cursor-pointer transition ${
                   method === pm.id
-                    ? 'bg-[#FF6B35]/15 border-[#FF6B35] text-[#FF6B35]'
-                    : 'bg-[#1A1A1A] border-[#333333] text-neutral-300'
+                    ? 'bg-[var(--accent-cta)]/15 border-[var(--accent-cta)] text-[var(--accent-cta)]'
+                    : 'bg-[var(--bg-app)] border-[var(--border-subtle)] text-[var(--text-main)]'
                 }`}
               >
                 <Icon className="w-4 h-4" />
@@ -223,9 +223,9 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({ order, onClose, onPa
         </div>
 
         {/* Split Payment (Kombinasi 2 metode) */}
-        <div className="mb-4 p-3 rounded-xl bg-[#1A1A1A] border border-[#333333]">
+        <div className="mb-4 p-3 rounded-xl bg-[var(--bg-app)] border border-[var(--border-subtle)]">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-medium text-neutral-400">Split Payment (Opsional)</span>
+            <span className="text-xs font-medium text-[var(--text-muted)]">Split Payment (Opsional)</span>
             {splitSecondMethod && (
               <button
                 type="button"
@@ -243,7 +243,7 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({ order, onClose, onPa
             <select
               value={splitSecondMethod}
               onChange={(e) => setSplitSecondMethod(e.target.value as PayMethod | '')}
-              className="min-h-[40px] px-3 rounded-lg bg-[#242424] border border-[#333333] text-xs text-white"
+              className="min-h-[40px] px-3 rounded-lg bg-[var(--bg-card)] border border-[var(--border-subtle)] text-xs text-[var(--text-main)]"
             >
               <option value="">-- Tambah Metode ke-2 --</option>
               <option value="qris">QRIS</option>
@@ -257,19 +257,19 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({ order, onClose, onPa
               value={secondMethodAmount}
               onChange={(e) => setSecondMethodAmount(e.target.value)}
               placeholder="Nominal metode ke-2"
-              className="min-h-[40px] px-3 rounded-lg bg-[#242424] border border-[#333333] text-xs text-white disabled:opacity-40"
+              className="min-h-[40px] px-3 rounded-lg bg-[var(--bg-card)] border border-[var(--border-subtle)] text-xs text-[var(--text-main)] disabled:opacity-40"
             />
           </div>
         </div>
 
         {method === 'cash' && (
           <div className="mb-4 space-y-2">
-            <label className="block text-xs text-neutral-400">Uang Tunai Diterima</label>
+            <label className="block text-xs text-[var(--text-muted)]">Uang Tunai Diterima</label>
             <input
               type="number"
               value={cashReceived}
               onChange={(e) => setCashReceived(e.target.value)}
-              className="w-full min-h-[46px] px-4 rounded-xl bg-[#1A1A1A] border border-[#333333] text-base font-bold text-white tabular-nums"
+              className="w-full min-h-[46px] px-4 rounded-xl bg-[var(--bg-app)] border border-[var(--border-subtle)] text-base font-bold text-[var(--text-main)] tabular-nums"
             />
             <div className="flex flex-wrap gap-2">
               {quickCashValues.map((v) => (
@@ -277,14 +277,14 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({ order, onClose, onPa
                   key={v}
                   type="button"
                   onClick={() => setCashReceived(String(v))}
-                  className="px-3 py-1.5 rounded-lg bg-[#1A1A1A] border border-[#333333] hover:border-[#D4A373] text-xs text-neutral-200 cursor-pointer"
+                  className="px-3 py-1.5 rounded-lg bg-[var(--bg-app)] border border-[var(--border-subtle)] hover:border-[var(--accent-warm)] text-xs text-[var(--text-main)] cursor-pointer"
                 >
                   {formatRp(v)}
                 </button>
               ))}
             </div>
             <div className="flex justify-between text-sm pt-1">
-              <span className="text-neutral-400">Kembalian</span>
+              <span className="text-[var(--text-muted)]">Kembalian</span>
               <span className="font-bold text-[#22C55E] tabular-nums">{formatRp(changeAmount)}</span>
             </div>
           </div>
@@ -300,7 +300,7 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({ order, onClose, onPa
           type="button"
           disabled={loading}
           onClick={handlePay}
-          className="w-full min-h-[48px] rounded-xl bg-[#FF6B35] hover:bg-[#ff571a] disabled:opacity-60 font-bold text-sm text-white flex items-center justify-center gap-2 cursor-pointer"
+          className="w-full min-h-[48px] rounded-xl bg-[var(--accent-cta)] hover:bg-[#ff571a] disabled:opacity-60 font-bold text-sm text-white flex items-center justify-center gap-2 cursor-pointer"
         >
           {loading && <Loader2 className="w-4 h-4 animate-spin" />}
           Konfirmasi Pembayaran

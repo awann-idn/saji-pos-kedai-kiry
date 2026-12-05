@@ -21,6 +21,9 @@ const PORT = Number(process.env.PORT || 3001);
 
 const allowedOrigins = [
   process.env.FRONTEND_URL,
+  process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : undefined,
   process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : undefined,
   'http://localhost:5173',
   'http://localhost:1420',
@@ -37,11 +40,20 @@ app.use(
   })
 );
 
-// Initialize DB before handling requests
-getDb();
-
 // Better Auth handler MUST be mounted before express.json()
-app.all('/api/auth/*splat', toNodeHandler(getAuth()));
+app.all('/api/auth/*splat', async (req, res, next) => {
+  try {
+    getDb();
+    const handler = toNodeHandler(getAuth());
+    return await handler(req, res);
+  } catch (err) {
+    console.error('Better Auth error:', err);
+    if (!res.headersSent) {
+      res.status(500).json({ error: (err as Error).message || 'Auth internal error' });
+    }
+    return next();
+  }
+});
 
 app.use(express.json());
 
@@ -54,8 +66,14 @@ export async function ensureReady() {
 }
 
 app.use(async (_req, _res, next) => {
-  await ensureReady();
-  next();
+  try {
+    getDb();
+    await ensureReady();
+    next();
+  } catch (err) {
+    console.error('DB init error:', err);
+    res.status(500).json({ error: (err as Error).message || 'Database initialization error' });
+  }
 });
 
 app.get('/api/health', (_req, res) => {
@@ -64,6 +82,7 @@ app.get('/api/health', (_req, res) => {
     service: 'saji-pos-backend',
     store: 'Kedai Kiry',
     dbDriver,
+    hasDatabaseUrl: Boolean(process.env.DATABASE_URL),
     timestamp: new Date().toISOString(),
   });
 });
